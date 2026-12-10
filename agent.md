@@ -11,8 +11,8 @@
 
 ## Структура
 Один приватний репозиторій `the6o6ep4/minecraft-rust-launcher`:
-- `server/` — Gradle-проєкт плагінів: core, gather, crafting, building, privilege, raid, survival, loot, clans, sleepers, wipe; `config/` — YAML балансу.
-- `native/` (Rust), `client/` (Fabric HUD), `modpack/` (packwiz), `art/` (арт-пайплайн), `launcher/` (форк Helios), `loadtest/`.
+- `server/runtime/` — запуск Arclight 1.20.1 (server.properties, start.bat/start.sh); `server/core/` — свій плагін (Spigot API 1.20.1, Задача 1.4).
+- `modpack/` (маніфест Forge-модів), `art/` (арт-пайплайн), `backend/` (API і скіни), `launcher/` (Tauri + React), `tools/` (перевірки), `docs/` (інструкції по етапах).
 - Документи процесу в корені: spec.md, plan.md, progress.md, agent.md, CLAUDE.md.
 
 ## Обов'язкові правила процесу (spec-tdd)
