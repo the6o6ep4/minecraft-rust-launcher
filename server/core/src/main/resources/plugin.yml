@@ -1,5 +1,0 @@
-name: CraftyCore
-version: '${version}'
-main: ua.craftyrust.core.CraftyCore
-api-version: '26.1'
-description: Ядро CraftyRust

@@ -2,14 +2,12 @@
 
 Пам'ять проєкту і правила для агента. Читати першим разом із progress.md і plan.md.
 
-## Команди (запускати з каталогу `server/`)
-- Встановлення: JDK 25, Docker; `./gradlew build`
-- Локальний сервер: `make dev` (Задача 1)
-- Усі тести: `./gradlew test`
-- Один тест: `./gradlew :core:test --tests "ua.craftyrust.core.SmokeTest"`
-- CI: `.github/workflows/server.yml` запускає `./gradlew test` на кожен push і PR.
-- Лінт/формат: `./gradlew spotlessCheck` / `spotlessApply`
-- Бенчмарки: `./gradlew :building:jmh`
+## Команди
+- Перевірки інструментів (Python 3 + pytest): `python3 -m pytest tools/tests`
+- Один тест: `python3 -m pytest tools/tests/test_check_runtime.py -k online_mode`
+- Перевірити конфіг сервера: `python3 tools/check_runtime.py server/runtime`
+- Запуск сервера на ПК: `server/runtime/start.bat` (Windows) або `start.sh`
+- Плагін (з Задачі 1.4, каталог `server/`): `./gradlew test`
 
 ## Структура
 Один приватний репозиторій `the6o6ep4/minecraft-rust-launcher`:
@@ -26,7 +24,7 @@
 6. Неможливо автотестувати → ручна перевірка в progress.md.
 
 ## Домовленості з коду
-- Пакет `ua.craftyrust.<модуль>`; Java 25; без I/O у головному потоці; лише планувальники, сумісні з Folia.
+- Пакет `ua.craftyrust.<модуль>`; Java 17 (Minecraft 1.20.1); без I/O у головному потоці.
 - Баланс тільки в YAML-конфігах, не в коді.
 - Логіка (шкода, утримання, лут) — чисті класи без Bukkit, тестуються JUnit; адаптери Bukkit — тонкі.
 - Гілки `step/<N>-<назва>`, PR з рев'ю, `main` завжди зелена.
@@ -42,10 +40,16 @@
 - 2026-12-09 · Тестовий сервер на ПК Дими (Docker), VPS лише для бети · відповідь Дими на Q1.
 - 2026-12-09 · Арт генеруємо самі AI-агентами (Higgsfield + скрипти Blockbench), без художника; CC0 як запас · відповідь Дими на Q2.
 - 2026-12-09 · Першою робимо Фазу L (лаунчер + модпак), сервер після неї · рішення Дими. Вхід лише ліцензійним акаунтом Microsoft.
+- 2026-12-10 · Стек v2: Minecraft 1.20.1 + Forge 47.4.x + Arclight, Java 17; лаунчер Tauri + React; 5 етапів · рішення Дими. Офлайн-вхід, online-mode=false для гравців і authlib-injector не робимо: лише ліцензія.
 - 2026-12-09 · Код приватний, один монорепозиторій the6o6ep4/minecraft-rust-launcher (server/, launcher/, modpack/) · відповідь Дими на Q3; простіше CI і спільні версії.
 
 ## Підводні камені
 - WeaponMechanics відстає від нових версій Minecraft: перевіряти перед оновленням.
 - Nexo платний, jar не класти в публічні репозиторії; EntityCulling і Sodium не перезаливати — тільки посилання на Modrinth.
 - Жодних назв, моделей, звуків з Rust (Facepunch).
-- MockBukkit може не підтримувати 26.x одразу — див. припущення A2 у spec.md.
+- Arclight: плагіни, що лізуть у NMS (багато плагінів зброї), часто ламаються; перевіряти кожен.
+- Arclight дає Bukkit/Spigot API, не Paper API: плагіни лише під Paper не запрацюють.
+- Моди, що міксінять ті самі класи, що й Arclight (оптимізатори світу й чанків), можуть зламати сервер; Canary/ModernFix перевіряти по одному.
+- 1.20.1 = Java 17. Java 21 часто працює, але Forge 47 і Arclight офіційно під 17; не змішувати.
+- Tauri не має Node: minecraft-launcher-core працює лише як Node-сайдкар.
+- FancyMenu 3.x на 1.20.1 потребує Konkrete і Melody.
