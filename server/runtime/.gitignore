@@ -1,0 +1,13 @@
+world/
+world_nether/
+world_the_end/
+logs/
+crash-reports/
+libraries/
+cache/
+eula.txt
+*.jar
+usercache.json
+banned-*.json
+ops.json
+whitelist.json

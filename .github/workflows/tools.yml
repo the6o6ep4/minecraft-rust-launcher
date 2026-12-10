@@ -1,0 +1,19 @@
+name: tools
+
+on:
+  push:
+    paths: ['tools/**', 'server/runtime/**', '.github/workflows/tools.yml']
+  pull_request:
+    paths: ['tools/**', 'server/runtime/**', '.github/workflows/tools.yml']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: pip install pytest
+      - run: python -m pytest tools/tests -q
+      - run: python tools/check_runtime.py server/runtime
