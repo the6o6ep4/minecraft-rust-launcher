@@ -49,6 +49,8 @@ def check(runtime_dir: Path) -> list[str]:
         m = re.search(r"REQUIRED_JAVA=(\d+)", script.read_text(encoding="utf-8"))
         if not m or m.group(1) != REQUIRED_JAVA:
             errors.append(f"{name}: має вимагати Java {REQUIRED_JAVA}")
+        if name.endswith(".bat") and '\\"' in script.read_text(encoding="utf-8"):
+            errors.append(f'{name}: cmd.exe не підтримує \\" у лапках (ламає findstr і >nul)')
     return errors
 
 
